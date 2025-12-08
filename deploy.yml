@@ -1,0 +1,15 @@
+- hosts: prod
+  tasks:
+    - name: Pull latest Docker image
+      command: docker pull <dockerhub-username>/sample-app:latest
+
+    - name: Stop old container
+      command: docker stop sample-app
+      ignore_errors: yes
+
+    - name: Remove old container
+      command: docker rm sample-app
+      ignore_errors: yes
+
+    - name: Run new container
+      command: docker run -d --name sample-app -p 8080:8080 <dockerhub-username>/sample-app:latest
