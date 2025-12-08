@@ -1,0 +1,17 @@
+---
+- name: Deploy Docker Container
+  hosts: dev
+  become: true
+
+  tasks:
+    - name: Stop running container
+      shell: docker stop myapp || true
+
+    - name: Remove old container
+      shell: docker rm myapp || true
+
+    - name: Pull latest Docker image
+      shell: docker pull yourdockerhubusername/myapp:latest
+
+    - name: Run new container
+      shell: docker run -d --name myapp -p 80:80 yourdockerhubusername/myapp:latest
